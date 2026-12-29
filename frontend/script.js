@@ -60,6 +60,33 @@ function createCheck(check) {
     card.appendChild(list);
   }
 
+  if (typeof check.totalImages === "number") {
+  const imageCount = document.createElement("p");
+
+  imageCount.textContent =
+    `Total images: ${check.totalImages}`;
+
+  card.appendChild(imageCount);
+}
+
+if (
+  Array.isArray(check.brokenImages) &&
+  check.brokenImages.length > 0
+) {
+  const list = document.createElement("ul");
+
+  for (const image of check.brokenImages) {
+    const item = document.createElement("li");
+
+    item.textContent = `${image.url} | ${image.reason}`;
+
+    list.appendChild(item);
+  }
+
+  card.appendChild(list);
+}
+
+
   return card;
 }
 

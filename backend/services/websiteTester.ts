@@ -1,6 +1,7 @@
 import { chromium } from "playwright";
 import { checkPageTitle } from "../checks/titleCheck.js";
 import { checkBrokenLinks } from "../checks/linksCheck.js";
+import { checkBrokenImages } from "../checks/imageCheck.js";
 
 
 export async function testWebsite(url: string) {
@@ -22,6 +23,7 @@ export async function testWebsite(url: string) {
     const title = await page.title();
     const titleCheck = await checkPageTitle(page);
     const linksCheck = await checkBrokenLinks(page);
+    const imageCheck = await checkBrokenImages(page);
     const statusCode = response?.status() ?? null;
 
     return {
@@ -33,7 +35,7 @@ export async function testWebsite(url: string) {
       title,
       statusCode,
       loadTime,
-      checks: [titleCheck, linksCheck]
+      checks: [titleCheck, linksCheck, imageCheck]
     };
   } finally {
     await browser.close();
